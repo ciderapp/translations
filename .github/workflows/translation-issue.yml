@@ -50,7 +50,7 @@ jobs:
       contains(github.event.issue.labels.*.name, 'translation') &&
       (github.event.action == 'opened' || github.event.action == 'edited')
     name: Validate and preview
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2404
     # No GITHUB_TOKEN usage in this job: comments post under the App token.
     permissions: {}
     steps:
@@ -88,7 +88,7 @@ jobs:
       github.event.label.name == 'approved' &&
       contains(github.event.issue.labels.*.name, 'translation')
     name: Apply approved translation
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     # GITHUB_TOKEN is used by the Verify step and as a fallback for the
     # failure comment if the App token was never minted. Apply, push, and
     # success comments authenticate via the App token.
