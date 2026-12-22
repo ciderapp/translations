@@ -28,7 +28,7 @@ permissions: {}
 jobs:
   find:
     name: Find approved but unprocessed issues
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       issues: read
       contents: read
@@ -55,7 +55,7 @@ jobs:
     name: Sweep #${{ matrix.issue }}
     needs: find
     if: needs.find.outputs.issues != '[]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
       issues: write

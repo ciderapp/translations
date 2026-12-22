@@ -77,7 +77,7 @@ concurrency:
 jobs:
   plan:
     name: Find locales with work to do
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     permissions:
       contents: read
     outputs:
@@ -113,7 +113,7 @@ jobs:
     name: Translate ${{ matrix.lang }}
     needs: plan
     if: needs.plan.outputs.langs != '[]'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     timeout-minutes: 180
     strategy:
       fail-fast: false
@@ -190,7 +190,7 @@ jobs:
     name: Update credits and badges
     needs: [plan, fill]
     if: always() && needs.plan.result == 'success'
-    runs-on: ubuntu-latest
+    runs-on: [self-hosted, linux, x64]
     steps:
       - uses: actions/checkout@v4
         with:
