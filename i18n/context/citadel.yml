@@ -228,7 +228,7 @@ action.close:
     - JewelCaseQueue
     - AlbumBlurb
     - SmartPlaylistRuleBuilderDialog
-    - BentoTray
+    - WidevineSetupDialog
 action.closeExternalImmersive:
   area: shell
   seen_in:
@@ -406,8 +406,9 @@ action.install:
     - GallerySnippetProperties
     - SnippetsPage
 action.later:
-  area: settings.shell
+  area: library
   seen_in:
+    - WidevineSetupDialog
     - SettingsTakeoutDialog
     - ToolkitSettings
     - VisualSettingsList
@@ -452,8 +453,9 @@ action.nextMonth:
   seen_in:
     - CDate
 action.notNow:
-  area: settings.shell
+  area: library
   seen_in:
+    - WidevineSetupDialog
     - PremierWelcome
     - WhatsNew
     - contentRestrictions
@@ -613,6 +615,8 @@ action.refresh:
 action.reinstall:
   area: library
   seen_in:
+    - WidevineSetupDialog
+    - WidevineSettings
     - SnippetsPage
 action.remove:
   area: browse
@@ -812,12 +816,12 @@ action.toggleSidePanel:
   seen_in:
     - useImmersivePanels
 action.tryAgain:
-  area: browse
+  area: library
   seen_in:
+    - WidevineSetupDialog
     - BentoWidgetState
     - ConfigWriteBanner
     - FMCommunitySection
-    - FMRegisterDialog
 action.undo:
   area: player
   seen_in:
@@ -8972,13 +8976,25 @@ notify.explicitRestrictedSkip:
 notify.explicitRestrictedStop:
   seen_in:
     - apple-music
+notify.lastQueueNotLoaded:
+  seen_in:
+    - apple-music
 notify.licenseRefusedSkip:
   seen_in:
     - apple-music
 notify.licenseRefusedStop:
   seen_in:
     - apple-music
+notify.liveRadioUnsupported:
+  seen_in:
+    - apple-music
 notify.multipleTracksUnavailable:
+  seen_in:
+    - apple-music
+notify.musicVideoUnsupported:
+  seen_in:
+    - apple-music
+notify.podcastUnsupported:
   seen_in:
     - apple-music
 notify.queueAddFailed:
@@ -13352,6 +13368,7 @@ settings.nav.group.lookAndFeel:
 settings.nav.group.playback:
   seen_in:
     - SettingsRegistry
+    - apple-music
 settings.nav.lyrics:
   seen_in:
     - SettingsRegistry
@@ -15653,7 +15670,9 @@ settings.option.visual.titleBarStyle:
     - VisualSettingsList
 settings.option.visual.titleBarStyle.restartAction:
   seen_in:
+    - WidevineSetupDialog
     - ToolkitSettings
+    - WidevineSettings
     - VisualSettingsList
 settings.option.visual.titleBarStyle.restartPromptMessage:
   seen_in:
@@ -18773,6 +18792,103 @@ whatsNew.trial.revert:
   seen_in:
     - WhatsNew
     - ReleaseGuideTrialBar
+widevineSetup.body:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.download:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.failed.generalBody:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.failed.title:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.name:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+    - AudioSettingsList
+widevineSetup.needed:
+  seen_in:
+    - widevineQuestion
+widevineSetup.refused.body:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.refused.title:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.remove.body:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.remove.failed:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.remove.title:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.remove.versionFailed:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.restart.body:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+    - WidevineSettings
+widevineSetup.restart.title:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.setUp:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.songStarts:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.state.failed:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.state.installed:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.state.notInstalled:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.state.version:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.state.working:
+  area: settings.shell
+  seen_in:
+    - WidevineSettings
+widevineSetup.terms:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.title:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
+widevineSetup.working:
+  area: library
+  seen_in:
+    - WidevineSetupDialog
 zoo.lyricsFocus.fixture:
   area: browse
   seen_in:
